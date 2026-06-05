@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="430" viewBox="0 0 1040 430" role="img" aria-labelledby="title desc">
+  <title id="title">Final reproduction route</title>
+  <desc id="desc">Six saved contributor JSON files are loaded by image id, converted from COCO xywh boxes to normalized xyxy boxes, fused with weighted boxes fusion, converted back to COCO xywh, written as Super-Ensemble v2 JSON, rounded with XYXY endpoint rounding, filtered, packaged, and compared against the submitted artifact.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { stroke-width: 1.4; rx: 8; }
+      .input { fill: #e0f2fe; stroke: #0284c7; }
+      .process { fill: #fff7ed; stroke: #ea580c; }
+      .output { fill: #ecfdf5; stroke: #059669; }
+      .final { fill: #fef2f2; stroke: #dc2626; }
+      .label { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+      .small { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .edge { stroke: #4b5563; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="430"/>
+
+  <rect class="box input" x="38" y="158" width="150" height="72" rx="8"/>
+  <text class="label" x="113" y="184" text-anchor="middle">Six saved</text>
+  <text class="label" x="113" y="202" text-anchor="middle">contributor JSONs</text>
+  <text class="small" x="113" y="220" text-anchor="middle">exact ensemble inputs</text>
+
+  <rect class="box process" x="238" y="60" width="150" height="72" rx="8"/>
+  <text class="label" x="313" y="87" text-anchor="middle">Load detections</text>
+  <text class="label" x="313" y="105" text-anchor="middle">by image_id</text>
+
+  <rect class="box process" x="238" y="256" width="150" height="72" rx="8"/>
+  <text class="label" x="313" y="282" text-anchor="middle">COCO xywh</text>
+  <text class="label" x="313" y="300" text-anchor="middle">to normalized xyxy</text>
+
+  <rect class="box process" x="438" y="158" width="150" height="72" rx="8"/>
+  <text class="label" x="513" y="184" text-anchor="middle">Weighted Boxes</text>
+  <text class="label" x="513" y="202" text-anchor="middle">Fusion</text>
+  <text class="small" x="513" y="220" text-anchor="middle">IoU 0.55, skip 0.005</text>
+
+  <rect class="box process" x="638" y="60" width="150" height="72" rx="8"/>
+  <text class="label" x="713" y="87" text-anchor="middle">Convert fused</text>
+  <text class="label" x="713" y="105" text-anchor="middle">boxes to xywh</text>
+
+  <rect class="box output" x="638" y="256" width="150" height="72" rx="8"/>
+  <text class="label" x="713" y="282" text-anchor="middle">Write</text>
+  <text class="label" x="713" y="300" text-anchor="middle">Super-Ensemble v2</text>
+
+  <rect class="box process" x="842" y="52" width="154" height="78" rx="8"/>
+  <text class="label" x="919" y="78" text-anchor="middle">Round x1/y1/x2/y2</text>
+  <text class="label" x="919" y="96" text-anchor="middle">to integers</text>
+  <text class="small" x="919" y="114" text-anchor="middle">drop zero-area boxes</text>
+
+  <rect class="box final" x="842" y="184" width="154" height="72" rx="8"/>
+  <text class="label" x="919" y="210" text-anchor="middle">Final JSON</text>
+  <text class="label" x="919" y="228" text-anchor="middle">and submission ZIP</text>
+
+  <rect class="box final" x="842" y="312" width="154" height="72" rx="8"/>
+  <text class="label" x="919" y="338" text-anchor="middle">Compare SHA-256</text>
+  <text class="label" x="919" y="356" text-anchor="middle">and detection set</text>
+
+  <path class="edge" d="M188,194 C210,162 216,112 234,96"/>
+  <path class="edge" d="M313,132 C318,176 318,212 313,252"/>
+  <path class="edge" d="M388,292 C414,268 426,230 434,202"/>
+  <path class="edge" d="M588,194 C612,166 622,112 634,96"/>
+  <path class="edge" d="M713,132 C718,176 718,212 713,252"/>
+  <path class="edge" d="M788,292 C824,250 838,160 846,124"/>
+  <path class="edge" d="M919,130 L919,180"/>
+  <path class="edge" d="M919,256 L919,308"/>
+</svg>

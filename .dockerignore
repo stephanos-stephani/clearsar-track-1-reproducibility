@@ -1,0 +1,7 @@
+# Keep the ClearSAR Docker build context small. The reproducibility image
+# expects data, weights, and predictions to be mounted at runtime, not baked
+# into the image.
+*
+!reproducibility/
+!reproducibility/**
+

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" role="img" aria-labelledby="title desc">
+  <title id="title">Full checkpoint route</title>
+  <desc id="desc">Final test images are passed through six saved checkpoints to regenerate contributor JSON files. Those regenerated contributors feed the same weighted boxes fusion and endpoint rounding code, producing a final JSON comparison report.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .section { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .input { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.4; }
+      .model { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.3; }
+      .json { fill: #ecfdf5; stroke: #059669; stroke-width: 1.3; }
+      .process { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.5; }
+      .final { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; }
+      .label { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+      .small { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .section-title { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; letter-spacing: 0.03em; }
+      .edge { stroke: #4b5563; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .edge-light { stroke: #64748b; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="520"/>
+
+  <rect class="section" x="28" y="32" width="160" height="456" rx="8"/>
+  <rect class="section" x="228" y="32" width="220" height="456" rx="8"/>
+  <rect class="section" x="488" y="32" width="200" height="456" rx="8"/>
+  <rect class="section" x="728" y="32" width="280" height="456" rx="8"/>
+
+  <text class="section-title" x="108" y="60" text-anchor="middle">INPUTS</text>
+  <text class="section-title" x="338" y="60" text-anchor="middle">CHECKPOINT INFERENCE</text>
+  <text class="section-title" x="588" y="60" text-anchor="middle">REGENERATED JSONS</text>
+  <text class="section-title" x="868" y="60" text-anchor="middle">SAME FINAL ENSEMBLE CODE</text>
+
+  <rect class="input" x="54" y="220" width="108" height="64" rx="8"/>
+  <text class="label" x="108" y="244" text-anchor="middle">Final test</text>
+  <text class="label" x="108" y="262" text-anchor="middle">images</text>
+  <text class="small" x="108" y="280" text-anchor="middle">786 SAR PNGs</text>
+
+  <g>
+    <rect class="model" x="258" y="82" width="150" height="44" rx="7"/>
+    <text class="label" x="333" y="109" text-anchor="middle">Co-DETR v2</text>
+
+    <rect class="model" x="258" y="146" width="150" height="44" rx="7"/>
+    <text class="label" x="333" y="173" text-anchor="middle">Co-DETR v1</text>
+
+    <rect class="model" x="258" y="210" width="150" height="44" rx="7"/>
+    <text class="label" x="333" y="237" text-anchor="middle">Co-DETR Swin-L</text>
+
+    <rect class="model" x="258" y="274" width="150" height="44" rx="7"/>
+    <text class="label" x="333" y="301" text-anchor="middle">Co-DETR v5</text>
+
+    <rect class="model" x="258" y="338" width="150" height="44" rx="7"/>
+    <text class="label" x="333" y="365" text-anchor="middle">RF-DETR Large</text>
+
+    <rect class="model" x="258" y="402" width="150" height="44" rx="7"/>
+    <text class="label" x="333" y="429" text-anchor="middle">RF-DETR Base</text>
+  </g>
+
+  <rect class="json" x="520" y="202" width="136" height="86" rx="8"/>
+  <text class="label" x="588" y="231" text-anchor="middle">Six regenerated</text>
+  <text class="label" x="588" y="249" text-anchor="middle">contributor</text>
+  <text class="label" x="588" y="267" text-anchor="middle">JSONs</text>
+
+  <rect class="process" x="770" y="108" width="198" height="70" rx="8"/>
+  <text class="label" x="869" y="134" text-anchor="middle">Weighted Boxes Fusion</text>
+  <text class="small" x="869" y="153" text-anchor="middle">same parameters as final route</text>
+
+  <rect class="process" x="770" y="224" width="198" height="70" rx="8"/>
+  <text class="label" x="869" y="250" text-anchor="middle">XYXY endpoint rounding</text>
+  <text class="small" x="869" y="269" text-anchor="middle">same zero-area filtering</text>
+
+  <rect class="final" x="770" y="340" width="198" height="70" rx="8"/>
+  <text class="label" x="869" y="366" text-anchor="middle">Final JSON</text>
+  <text class="label" x="869" y="384" text-anchor="middle">comparison report</text>
+
+  <path class="edge-light" d="M162,252 C208,178 228,106 254,104"/>
+  <path class="edge-light" d="M162,252 C204,202 228,170 254,168"/>
+  <path class="edge-light" d="M162,252 C202,236 226,232 254,232"/>
+  <path class="edge-light" d="M162,252 C202,274 226,294 254,296"/>
+  <path class="edge-light" d="M162,252 C206,326 228,358 254,360"/>
+  <path class="edge-light" d="M162,252 C210,376 228,422 254,424"/>
+
+  <path class="edge" d="M408,104 C466,118 494,184 516,230"/>
+  <path class="edge" d="M408,168 C456,176 490,214 516,238"/>
+  <path class="edge" d="M408,232 C456,234 488,240 516,244"/>
+  <path class="edge" d="M408,296 C456,290 490,268 516,252"/>
+  <path class="edge" d="M408,360 C468,342 496,284 520,264"/>
+  <path class="edge" d="M408,424 C478,390 502,302 520,274"/>
+
+  <path class="edge" d="M656,245 C704,224 736,174 766,146"/>
+  <path class="edge" d="M869,178 L869,220"/>
+  <path class="edge" d="M869,294 L869,336"/>
+</svg>

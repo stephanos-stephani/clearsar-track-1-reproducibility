@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" role="img" aria-labelledby="title desc">
+  <title id="title">ClearSAR final submission DAG</title>
+  <desc id="desc">Final test images are preprocessed separately for each model family, producing six contributor JSON files. Those contributors are combined by weighted boxes fusion, converted to the Super-Ensemble v2 JSON, rounded with XYXY endpoint rounding, filtered, and packaged as the submitted ZIP.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .section { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; }
+      .input { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.4; }
+      .prep { fill: #fef3c7; stroke: #d97706; stroke-width: 1.3; }
+      .model { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.3; }
+      .json { fill: #ecfdf5; stroke: #059669; stroke-width: 1.3; }
+      .process { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.5; }
+      .final { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; }
+      .label { font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+      .small { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+      .tiny { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .section-title { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; letter-spacing: 0.03em; }
+      .edge { stroke: #4b5563; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .edge-light { stroke: #64748b; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1180" height="720"/>
+
+  <rect class="section" x="20" y="30" width="170" height="650" rx="8"/>
+  <rect class="section" x="220" y="30" width="230" height="650" rx="8"/>
+  <rect class="section" x="480" y="30" width="210" height="650" rx="8"/>
+  <rect class="section" x="720" y="30" width="210" height="650" rx="8"/>
+  <rect class="section" x="960" y="30" width="190" height="650" rx="8"/>
+
+  <text class="section-title" x="105" y="58" text-anchor="middle">SHARED INPUTS</text>
+  <text class="section-title" x="335" y="54" text-anchor="middle">PER-MODEL</text>
+  <text class="section-title" x="335" y="68" text-anchor="middle">PREPROCESSING</text>
+  <text class="section-title" x="585" y="58" text-anchor="middle">MODEL INFERENCE</text>
+  <text class="section-title" x="825" y="58" text-anchor="middle">CONTRIBUTORS</text>
+  <text class="section-title" x="1055" y="54" text-anchor="middle">FUSION AND</text>
+  <text class="section-title" x="1055" y="68" text-anchor="middle">SUBMISSION</text>
+
+  <rect class="input" x="44" y="300" width="122" height="64" rx="8"/>
+  <text class="label" x="105" y="323" text-anchor="middle">Final test</text>
+  <text class="label" x="105" y="341" text-anchor="middle">images</text>
+  <text class="small" x="105" y="358" text-anchor="middle">786 SAR PNGs</text>
+
+  <g>
+    <rect class="prep" x="242" y="82" width="186" height="54" rx="7"/>
+    <text class="label" x="335" y="104" text-anchor="middle">Co-DETR v2 prep</text>
+    <text class="tiny" x="335" y="121" text-anchor="middle">MMDet + orig/h/v flip TTA</text>
+
+    <rect class="prep" x="242" y="178" width="186" height="54" rx="7"/>
+    <text class="label" x="335" y="200" text-anchor="middle">Co-DETR v1 prep</text>
+    <text class="tiny" x="335" y="217" text-anchor="middle">MMDet + orig/h/v flip TTA</text>
+
+    <rect class="prep" x="242" y="274" width="186" height="54" rx="7"/>
+    <text class="label" x="335" y="296" text-anchor="middle">Co-DETR Swin-L prep</text>
+    <text class="tiny" x="335" y="313" text-anchor="middle">MMDet + orig/h/v flip TTA</text>
+
+    <rect class="prep" x="242" y="370" width="186" height="62" rx="7"/>
+    <text class="label" x="335" y="392" text-anchor="middle">Co-DETR v5 prep</text>
+    <text class="tiny" x="335" y="409" text-anchor="middle">consensus pseudo-label model</text>
+    <text class="tiny" x="335" y="424" text-anchor="middle">+ same TTA inference</text>
+
+    <rect class="prep" x="242" y="474" width="186" height="54" rx="7"/>
+    <text class="label" x="335" y="496" text-anchor="middle">RF-DETR Large prep</text>
+    <text class="tiny" x="335" y="513" text-anchor="middle">RGB PIL + orig/h/v flip TTA</text>
+
+    <rect class="prep" x="242" y="570" width="186" height="54" rx="7"/>
+    <text class="label" x="335" y="592" text-anchor="middle">RF-DETR Base prep</text>
+    <text class="tiny" x="335" y="609" text-anchor="middle">RGB PIL + orig/h/v flip TTA</text>
+  </g>
+
+  <g>
+    <rect class="model" x="506" y="82" width="158" height="54" rx="7"/>
+    <text class="label" x="585" y="104" text-anchor="middle">Co-DETR v2</text>
+    <text class="tiny" x="585" y="121" text-anchor="middle">epoch 14 checkpoint</text>
+
+    <rect class="model" x="506" y="178" width="158" height="54" rx="7"/>
+    <text class="label" x="585" y="200" text-anchor="middle">Co-DETR v1</text>
+    <text class="tiny" x="585" y="217" text-anchor="middle">epoch 8 checkpoint</text>
+
+    <rect class="model" x="506" y="274" width="158" height="54" rx="7"/>
+    <text class="label" x="585" y="296" text-anchor="middle">Co-DETR Swin-L</text>
+    <text class="tiny" x="585" y="313" text-anchor="middle">epoch 12 checkpoint</text>
+
+    <rect class="model" x="506" y="374" width="158" height="54" rx="7"/>
+    <text class="label" x="585" y="396" text-anchor="middle">Co-DETR v5</text>
+    <text class="tiny" x="585" y="413" text-anchor="middle">consensus checkpoint</text>
+
+    <rect class="model" x="506" y="474" width="158" height="54" rx="7"/>
+    <text class="label" x="585" y="496" text-anchor="middle">RF-DETR Large</text>
+    <text class="tiny" x="585" y="513" text-anchor="middle">best EMA checkpoint</text>
+
+    <rect class="model" x="506" y="570" width="158" height="54" rx="7"/>
+    <text class="label" x="585" y="592" text-anchor="middle">RF-DETR Base</text>
+    <text class="tiny" x="585" y="609" text-anchor="middle">best EMA checkpoint</text>
+  </g>
+
+  <g>
+    <rect class="json" x="746" y="82" width="158" height="54" rx="7"/>
+    <text class="label" x="825" y="103" text-anchor="middle">v2 TTA JSON</text>
+    <text class="tiny" x="825" y="120" text-anchor="middle">weight 1.0</text>
+
+    <rect class="json" x="746" y="178" width="158" height="54" rx="7"/>
+    <text class="label" x="825" y="199" text-anchor="middle">v1 TTA JSON</text>
+    <text class="tiny" x="825" y="216" text-anchor="middle">weight 1.0</text>
+
+    <rect class="json" x="746" y="274" width="158" height="54" rx="7"/>
+    <text class="label" x="825" y="295" text-anchor="middle">Swin-L TTA JSON</text>
+    <text class="tiny" x="825" y="312" text-anchor="middle">weight 0.7</text>
+
+    <rect class="json" x="746" y="374" width="158" height="54" rx="7"/>
+    <text class="label" x="825" y="395" text-anchor="middle">v5 TTA JSON</text>
+    <text class="tiny" x="825" y="412" text-anchor="middle">weight 0.9</text>
+
+    <rect class="json" x="746" y="474" width="158" height="54" rx="7"/>
+    <text class="label" x="825" y="495" text-anchor="middle">Large TTA JSON</text>
+    <text class="tiny" x="825" y="512" text-anchor="middle">weight 0.5</text>
+
+    <rect class="json" x="746" y="570" width="158" height="54" rx="7"/>
+    <text class="label" x="825" y="591" text-anchor="middle">Base TTA JSON</text>
+    <text class="tiny" x="825" y="608" text-anchor="middle">weight 0.4</text>
+  </g>
+
+  <rect class="process" x="984" y="178" width="142" height="58" rx="8"/>
+  <text class="label" x="1055" y="201" text-anchor="middle">Weighted Boxes</text>
+  <text class="label" x="1055" y="219" text-anchor="middle">Fusion</text>
+
+  <rect class="process" x="984" y="286" width="142" height="58" rx="8"/>
+  <text class="label" x="1055" y="309" text-anchor="middle">Super-Ensemble</text>
+  <text class="label" x="1055" y="327" text-anchor="middle">v2 JSON</text>
+
+  <rect class="process" x="984" y="394" width="142" height="64" rx="8"/>
+  <text class="label" x="1055" y="417" text-anchor="middle">XYXY rounding</text>
+  <text class="tiny" x="1055" y="435" text-anchor="middle">and zero-area filtering</text>
+
+  <rect class="final" x="984" y="508" width="142" height="58" rx="8"/>
+  <text class="label" x="1055" y="531" text-anchor="middle">Final submission</text>
+  <text class="label" x="1055" y="549" text-anchor="middle">JSON</text>
+
+  <rect class="final" x="984" y="610" width="142" height="48" rx="8"/>
+  <text class="label" x="1055" y="639" text-anchor="middle">Submitted ZIP</text>
+
+  <path class="edge-light" d="M166,332 C196,228 214,112 238,109"/>
+  <path class="edge-light" d="M166,332 C198,254 216,210 238,205"/>
+  <path class="edge-light" d="M166,332 C198,316 216,303 238,301"/>
+  <path class="edge-light" d="M166,332 C200,358 216,397 238,401"/>
+  <path class="edge-light" d="M166,332 C198,432 216,496 238,501"/>
+  <path class="edge-light" d="M166,332 C196,474 214,590 238,597"/>
+
+  <path class="edge" d="M428,109 L502,109"/>
+  <path class="edge" d="M428,205 L502,205"/>
+  <path class="edge" d="M428,301 L502,301"/>
+  <path class="edge" d="M428,401 L502,401"/>
+  <path class="edge" d="M428,501 L502,501"/>
+  <path class="edge" d="M428,597 L502,597"/>
+
+  <path class="edge" d="M664,109 L742,109"/>
+  <path class="edge" d="M664,205 L742,205"/>
+  <path class="edge" d="M664,301 L742,301"/>
+  <path class="edge" d="M664,401 L742,401"/>
+  <path class="edge" d="M664,501 L742,501"/>
+  <path class="edge" d="M664,597 L742,597"/>
+
+  <path class="edge" d="M904,109 C946,118 968,176 980,200"/>
+  <path class="edge" d="M904,205 L980,205"/>
+  <path class="edge" d="M904,301 C946,290 968,238 980,216"/>
+  <path class="edge" d="M904,401 C956,360 970,252 980,224"/>
+  <path class="edge" d="M904,501 C966,432 974,270 980,230"/>
+  <path class="edge" d="M904,597 C974,506 978,292 984,236"/>
+
+  <path class="edge" d="M1055,236 L1055,282"/>
+  <path class="edge" d="M1055,344 L1055,390"/>
+  <path class="edge" d="M1055,458 L1055,504"/>
+  <path class="edge" d="M1055,566 L1055,606"/>
+</svg>

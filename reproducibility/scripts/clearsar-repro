@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cmd="${1:-}"
+if [[ -z "$cmd" ]]; then
+  cat >&2 <<'USAGE'
+Usage:
+  clearsar-repro reproduce-final [args...]
+  clearsar-repro reproduce-underlying [args...]
+  clearsar-repro codetr-infer [args...]
+  clearsar-repro rfdetr-infer [args...]
+USAGE
+  exit 2
+fi
+shift
+
+case "$cmd" in
+  reproduce-final)
+    exec /opt/venvs/base/bin/python /opt/clearsar-repro/scripts/reproduce_final_from_contributors.py "$@"
+    ;;
+  reproduce-underlying)
+    exec /opt/venvs/base/bin/python /opt/clearsar-repro/scripts/reproduce_underlying.py "$@"
+    ;;
+  codetr-infer)
+    exec /opt/venvs/codetr/bin/python /opt/clearsar-repro/scripts/codetr_tta_infer.py "$@"
+    ;;
+  rfdetr-infer)
+    exec /opt/venvs/rfdetr/bin/python /opt/clearsar-repro/scripts/rfdetr_tta_infer.py "$@"
+    ;;
+  *)
+    echo "Unknown command: $cmd" >&2
+    exit 2
+    ;;
+esac
